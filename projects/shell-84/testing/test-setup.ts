@@ -24,6 +24,38 @@ if (!('ResizeObserver' in window)) {
   };
 }
 
+// Node 25+ ships its own `localStorage` global, which is unusable without `--localstorage-file`
+// and shadows the jsdom one. Replace it with an in-memory Storage when that happens.
+for (const name of ['localStorage', 'sessionStorage'] as const) {
+  let usable = false;
+  try {
+    usable = typeof globalThis[name]?.getItem === 'function';
+  } catch {
+    usable = false;
+  }
+  if (!usable) {
+    Object.defineProperty(globalThis, name, {
+      configurable: true,
+      writable: true,
+      value: createMemoryStorage(),
+    });
+  }
+}
+
+function createMemoryStorage(): Storage {
+  const data = new Map<string, string>();
+  return {
+    get length() {
+      return data.size;
+    },
+    clear: () => data.clear(),
+    getItem: (key) => data.get(String(key)) ?? null,
+    key: (index) => [...data.keys()][index] ?? null,
+    removeItem: (key) => void data.delete(String(key)),
+    setItem: (key, value) => void data.set(String(key), String(value)),
+  };
+}
+
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {};
 }
