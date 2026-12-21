@@ -1,0 +1,216 @@
+@use '../styles/mixins' as s84;
+
+.s84-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-xs);
+  min-width: 0;
+  text-align: start;
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.s84-form-field__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s84-space-sm);
+  min-height: 16px;
+}
+
+.s84-form-field__label {
+  @include s84.silkscreen;
+  cursor: default;
+
+  .s84-form-field--invalid & {
+    color: var(--s84-error);
+  }
+  .s84-form-field--disabled & {
+    opacity: 0.6;
+  }
+}
+
+.s84-form-field__required {
+  margin-inline-start: 2px;
+  color: var(--s84-error);
+}
+
+[s84LabelAside] {
+  @include s84.type(body-sm);
+  color: var(--s84-secondary);
+  text-decoration: none;
+
+  &:is(a, button):hover {
+    text-decoration: underline;
+  }
+}
+
+.s84-form-field__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s84-space-xs);
+}
+
+.s84-form-field__box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  min-width: 0;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--s84-space-md);
+  border-radius: var(--s84-radius-sm);
+  @include s84.well;
+  color: var(--s84-on-surface);
+  cursor: text;
+  transition:
+    border-color var(--s84-motion-switch),
+    box-shadow var(--s84-motion-switch),
+    background-color var(--s84-motion-switch);
+
+  .s84-form-field--focused & {
+    background: var(--s84-surface-container);
+    @include s84.field-focus;
+  }
+
+  .s84-form-field--invalid & {
+    border-color: var(--s84-error-accent);
+  }
+
+  .s84-form-field--invalid.s84-form-field--focused & {
+    box-shadow:
+      var(--s84-elevation-well),
+      0 0 0 2px color-mix(in srgb, var(--s84-error-accent) 30%, transparent);
+  }
+
+  .s84-form-field--disabled & {
+    @include s84.disabled;
+  }
+
+  .s84-form-field--bare & {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    min-height: 0;
+    cursor: default;
+  }
+
+  // Prefix / suffix glyphs and text.
+  > [s84Prefix],
+  > [s84Suffix] {
+    flex: none;
+    color: var(--s84-on-surface-variant);
+    --s84-icon-size: 18px;
+  }
+
+  > .s84-button--icon[s84Suffix],
+  > .s84-button--icon[s84Prefix],
+  > [s84Suffix] > .s84-button--icon,
+  > [s84Prefix] > .s84-button--icon {
+    width: 28px;
+    height: 28px;
+    margin-inline: -6px;
+  }
+}
+
+.s84-form-field__infix {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: inherit;
+}
+
+.s84-form-field--bare .s84-form-field__infix {
+  display: block;
+}
+
+[s84FieldAction].s84-button--icon {
+  height: auto;
+  min-height: 38px;
+}
+
+.s84-form-field__subscript {
+  @include s84.type(body-sm);
+}
+
+.s84-hint {
+  display: block;
+  color: var(--s84-on-surface-variant);
+
+  &--end {
+    text-align: end;
+  }
+}
+
+.s84-form-field__hints {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s84-space-sm);
+
+  .s84-hint--end {
+    margin-inline-start: auto;
+  }
+}
+
+.s84-error {
+  display: block;
+  color: var(--s84-error);
+}
+
+// Native controls inside the well.
+.s84-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--s84-space-sm) 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  @include s84.type(body-md);
+  caret-color: var(--s84-focus);
+
+  &::placeholder {
+    color: var(--s84-on-surface-variant);
+    opacity: 0.75;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:-webkit-autofill {
+    -webkit-text-fill-color: var(--s84-on-surface);
+    transition: background-color 9999s;
+  }
+
+  &--mono {
+    @include s84.type(code-sm);
+    @include s84.tabular;
+  }
+}
+
+textarea.s84-input {
+  resize: vertical;
+  min-height: 72px;
+}
+
+// Inputs used outside of a form field still look like a deck well.
+.s84-input--standalone {
+  min-height: 38px;
+  padding: var(--s84-space-sm) var(--s84-space-md);
+  border-radius: var(--s84-radius-sm);
+  @include s84.well;
+
+  &:focus {
+    background: var(--s84-surface-container);
+    @include s84.field-focus;
+  }
+}

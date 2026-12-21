@@ -1,0 +1,121 @@
+// Building blocks of the cassette look. Shared by every Shell 84 component and available to
+// consumers through `@use '@xutyxd/shell-84' as s84;`.
+@use 'sass:map';
+@use 'tokens';
+
+/// Applies a step of the type scale: display-lg, headline-md, body-md, label-mono, code-sm…
+@mixin type($name) {
+  @if not map.has-key(tokens.type-scale(), $name) {
+    @error 'Unknown Shell 84 type style "#{$name}". Use one of: #{tokens.$type-names}';
+  }
+  font: var(--s84-type-#{$name});
+  letter-spacing: var(--s84-type-#{$name}-tracking);
+}
+
+/// Silkscreen label: uppercase monospace hardware code (`SYS.01 // AUTH`).
+@mixin silkscreen {
+  @include type(label-mono);
+  text-transform: uppercase;
+  color: var(--s84-on-surface-variant);
+}
+
+/// Tabular numbers for codes, timestamps and counters.
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/// Raised molded part: top bevel + short hard offset shadow.
+@mixin raised($shadow: var(--s84-shadow-color), $bevel: var(--s84-bevel-color)) {
+  box-shadow:
+    inset 0 1px 0 $bevel,
+    0 2px 0 $shadow;
+}
+
+/// Recessed deck well.
+@mixin well {
+  background: var(--s84-surface-container-low);
+  border: 1px solid var(--s84-outline);
+  box-shadow: var(--s84-elevation-well);
+}
+
+/// Cartridge housing: the raised container used by cards, dialogs and panels.
+@mixin housing {
+  background: var(--s84-surface-container);
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-md);
+  box-shadow: var(--s84-elevation-raised);
+  color: var(--s84-on-surface);
+}
+
+/// Header/footer strip of a housing.
+@mixin strip {
+  background: var(--s84-surface-container-low);
+  border-color: var(--s84-outline);
+  border-style: solid;
+  border-width: 0;
+}
+
+/// Mechanical press: the keycap drops 2px and its offset shadow collapses.
+@mixin press {
+  transition:
+    transform var(--s84-motion-press),
+    box-shadow var(--s84-motion-press),
+    filter var(--s84-motion-press);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+}
+
+/// Lavender keyboard focus ring.
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--s84-focus);
+    outline-offset: $offset;
+  }
+}
+
+/// Focus treatment of text fields: lavender seam plus a soft halo.
+@mixin field-focus {
+  border-color: var(--s84-focus);
+  box-shadow:
+    var(--s84-elevation-well),
+    0 0 0 2px var(--s84-focus-halo);
+}
+
+/// Reset of native button chrome.
+@mixin button-reset {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/// LED indicator dot.
+@mixin led($size: 8px) {
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+/// Floating panel (menus, select, autocomplete, datepicker).
+@mixin panel {
+  @include housing;
+  border-radius: var(--s84-radius);
+  overflow: auto;
+}
+
+/// Disabled look shared by controls.
+@mixin disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

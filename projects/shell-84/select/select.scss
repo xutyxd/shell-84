@@ -1,0 +1,55 @@
+@use '../styles/mixins' as s84;
+
+.s84-select {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  min-width: 0;
+  min-height: inherit;
+  padding: var(--s84-space-sm) 0;
+  color: var(--s84-on-surface);
+  @include s84.type(body-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  &--standalone {
+    min-height: 38px;
+    box-sizing: border-box;
+    padding: 0 var(--s84-space-sm) 0 var(--s84-space-md);
+    border-radius: var(--s84-radius-sm);
+    @include s84.well;
+
+    &:focus-visible {
+      @include s84.field-focus;
+    }
+  }
+}
+
+.s84-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s84-select__placeholder {
+  color: var(--s84-on-surface-variant);
+  opacity: 0.75;
+}
+
+.s84-select__arrow {
+  margin-inline-end: -4px;
+  color: var(--s84-on-surface-variant);
+  transition: transform var(--s84-motion-switch);
+
+  .s84-select--open & {
+    transform: rotate(180deg);
+  }
+}

@@ -1,0 +1,61 @@
+@use '../styles/mixins' as s84;
+
+.s84-otp-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s84-space-sm);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--s84-space-sm);
+  border-radius: var(--s84-radius-sm);
+  @include s84.well;
+
+  .s84-form-field & {
+    width: 100%;
+    padding: var(--s84-space-md);
+  }
+
+  &--disabled {
+    @include s84.disabled;
+  }
+}
+
+.s84-otp-input__cell {
+  width: var(--s84-space-xl);
+  height: var(--s84-space-2xl);
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-xs);
+  background: var(--s84-surface-container);
+  color: var(--s84-on-surface);
+  text-align: center;
+  @include s84.type(code-lg);
+  letter-spacing: 0;
+  @include s84.tabular;
+  caret-color: transparent;
+  outline: none;
+  transition:
+    border-color var(--s84-motion-switch),
+    box-shadow var(--s84-motion-switch);
+
+  &:focus {
+    border-color: var(--s84-focus);
+    box-shadow: 0 0 0 2px var(--s84-focus-halo);
+  }
+
+  .s84-otp-input--invalid & {
+    border-color: var(--s84-error-accent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.s84-otp-input__separator {
+  @include s84.type(code-lg);
+  color: var(--s84-on-surface-variant);
+}

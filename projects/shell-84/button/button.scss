@@ -1,0 +1,138 @@
+@use '../styles/mixins' as s84;
+
+.s84-button {
+  @include s84.button-reset;
+  @include s84.press;
+  @include s84.focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s84-space-sm);
+  box-sizing: border-box;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: var(--s84-radius-sm);
+  white-space: nowrap;
+  user-select: none;
+  --s84-icon-size: 18px;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    @include s84.disabled;
+    filter: saturate(0.6);
+  }
+}
+
+// Sizes.
+.s84-button--label {
+  @include s84.type(label-lg);
+
+  &.s84-button--sm {
+    min-height: 28px;
+    padding: 3px var(--s84-space-sm);
+    @include s84.type(label-mono);
+    --s84-icon-size: 16px;
+  }
+  &.s84-button--md {
+    min-height: 38px;
+    padding: 0 var(--s84-space-md);
+  }
+  &.s84-button--lg {
+    min-height: 42px;
+    padding: 0 var(--s84-space-lg);
+  }
+}
+
+.s84-button--mono {
+  @include s84.type(label-mono);
+  text-transform: uppercase;
+}
+
+.s84-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.s84-button--icon {
+  flex: none;
+  padding: 0;
+  &.s84-button--sm {
+    width: 28px;
+    height: 28px;
+    --s84-icon-size: 16px;
+  }
+  &.s84-button--md {
+    width: 38px;
+    height: 38px;
+  }
+  &.s84-button--lg {
+    width: 42px;
+    height: 42px;
+    --s84-icon-size: 20px;
+  }
+}
+
+// Appearances. Colors come from `.s84-color-*` (`--s84-c-*`).
+.s84-button--keycap {
+  background: var(--s84-keycap);
+  border-color: var(--s84-outline);
+  color: var(--s84-on-surface);
+  @include s84.raised;
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--s84-keycap-hover);
+  }
+}
+
+.s84-button--filled {
+  background: var(--s84-c);
+  border-color: var(--s84-c);
+  color: var(--s84-c-on);
+  @include s84.raised(var(--s84-c-shadow), rgb(255 255 255 / 0.28));
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    filter: brightness(1.06);
+  }
+}
+
+.s84-button--tonal {
+  background: var(--s84-c-container);
+  border-color: var(--s84-c-accent);
+  color: var(--s84-c-on-container);
+  @include s84.raised(var(--s84-c-tonal-shadow));
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    filter: brightness(0.96);
+  }
+}
+
+.s84-button--outlined {
+  background: transparent;
+  border-color: var(--s84-c-accent);
+  color: var(--s84-c);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--s84-c-container);
+  }
+}
+
+.s84-button--text {
+  background: transparent;
+  color: var(--s84-c);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--s84-surface-container-high);
+  }
+  &.s84-button--label.s84-button--md,
+  &.s84-button--label.s84-button--sm {
+    padding-inline: var(--s84-space-sm);
+  }
+}
+
+.s84-button--outlined,
+.s84-button--text {
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(1px);
+  }
+}

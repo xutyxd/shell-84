@@ -1,0 +1,76 @@
+@use '../styles/mixins' as s84;
+
+.s84-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--s84-on-surface);
+}
+
+.s84-checkbox__container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  cursor: pointer;
+  @include s84.type(body-md);
+
+  .s84-checkbox--before & {
+    flex-direction: row-reverse;
+  }
+  .s84-checkbox--disabled & {
+    @include s84.disabled;
+  }
+}
+
+.s84-checkbox__box {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: var(--s84-radius-xs);
+  @include s84.well;
+  transition:
+    background-color var(--s84-motion-press),
+    border-color var(--s84-motion-press);
+
+  .s84-checkbox--checked & {
+    background: var(--s84-c);
+    border-color: var(--s84-c);
+    box-shadow: 0 1px 0 var(--s84-c-shadow);
+  }
+
+  &:has(.s84-checkbox__input:focus-visible) {
+    outline: 2px solid var(--s84-focus);
+    outline-offset: 2px;
+  }
+}
+
+.s84-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.s84-checkbox__mark {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--s84-c-on);
+  stroke-width: 2;
+  stroke-linecap: square;
+  opacity: 0;
+  pointer-events: none;
+
+  .s84-checkbox--checked & {
+    opacity: 1;
+  }
+}
+
+.s84-checkbox__label:empty {
+  display: none;
+}

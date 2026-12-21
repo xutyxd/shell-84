@@ -1,0 +1,108 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Shell 84
+
+Angular components for the **Bia cassette identity** design system: warm ivory chassis, recessed
+deck wells, crisp 1px seams and keycaps with a hard 2px shadow. Behaviour comes from
+`@angular/cdk`; the API follows Angular Material, so `mat-select` becomes `s84-select`,
+`MatDialog` becomes `S84Dialog`, and so on.
+
+## Install
+
+```bash
+npm install @xutyxd/shell-84 @angular/cdk
+```
+
+Add the theme and the bundled fonts (Alata, PT Sans, Source Code Pro and Material Symbols) to
+`angular.json`:
+
+```json
+"styles": [
+  "node_modules/@xutyxd/shell-84/theme.css",
+  "node_modules/@xutyxd/shell-84/fonts/fonts.css",
+  "src/styles.scss"
+]
+```
+
+Using Sass? Include the theme yourself and reuse the mixins:
+
+```scss
+@use '@xutyxd/shell-84' as s84;
+
+@include s84.theme();
+
+.my-panel {
+  @include s84.housing;
+}
+```
+
+## Use a component
+
+Every component has its own entry point. Import what you use:
+
+```ts
+import { S84Button } from '@xutyxd/shell-84/button';
+import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
+import { S84Input } from '@xutyxd/shell-84/input';
+
+@Component({
+  imports: [S84Button, S84Input, ...S84_FORM_FIELD_DIRECTIVES],
+  template: `
+    <s84-form-field>
+      <s84-label>ID-01 // Email</s84-label>
+      <input s84Input type="email" [formControl]="email" />
+    </s84-form-field>
+    <button s84-button="filled">Sign In to Console</button>
+  `,
+})
+export class SignIn {}
+```
+
+## Light and dark
+
+Shell 84 follows `prefers-color-scheme` out of the box. To let users choose, provide the theme
+service and call it:
+
+```ts
+import { provideS84Theme, S84Theme } from '@xutyxd/shell-84/core';
+
+bootstrapApplication(App, { providers: [provideS84Theme({ defaultMode: 'system' })] });
+
+inject(S84Theme).setMode('dark'); // 'light' | 'dark' | 'system', remembered in localStorage
+```
+
+Or set it by hand: `class="s84-dark"` / `class="s84-light"` on any element forces that subtree.
+
+## Colors on components
+
+Components take a `color` input: `primary` (mint), `secondary` (lavender), `tertiary` (amber),
+`error` (coral) or `neutral`. The palette is fixed; to adjust it, override the CSS variables:
+
+```css
+:root {
+  --s84-primary: light-dark(#2f6857, #6fa894);
+}
+```
+
+## Translating strings
+
+Built-in labels (close, paginator, calendar…) live in `S84Intl`:
+
+```ts
+import { provideS84Intl } from '@xutyxd/shell-84/core';
+
+providers: [provideS84Intl({ close: 'Cerrar', itemsPerPage: 'Elementos por página' })];
+```
+
+## Entry points
+
+| Group | Entry points |
+| --- | --- |
+| Foundations | `core` (theme, intl, option, date adapter), `icon`, `divider` |
+| Actions | `button`, `clipboard`, `badge` |
+| Forms | `form-field`, `input`, `select`, `autocomplete`, `chips`, `checkbox`, `radio`, `slide-toggle`, `button-toggle`, `slider`, `datepicker`, `otp-input` |
+| Layout & navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree` |
+| Data | `table`, `sort` |
+| Feedback & overlays | `alert`, `progress-bar`, `progress-spinner`, `meter`, `dialog`, `bottom-sheet`, `snackbar`, `tooltip` |

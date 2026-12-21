@@ -1,0 +1,90 @@
+import { ColorItem, ColorPalette, Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations" />
+
+# Foundations
+
+Every value is a CSS custom property on `:root`, written with `light-dark()` so the active
+color scheme picks the right one. Switch the scheme in the toolbar to compare.
+
+## Color roles
+
+Each role has `--s84-{role}`, `--s84-on-{role}`, `--s84-{role}-container`,
+`--s84-on-{role}-container`, `--s84-{role}-accent` and `--s84-{role}-shadow`.
+
+<ColorPalette>
+  {['primary', 'secondary', 'tertiary', 'error', 'neutral'].map((role) => (
+    <ColorItem
+      key={role}
+      title={role}
+      subtitle={{ primary: 'Mint', secondary: 'Lavender', tertiary: 'Amber', error: 'Coral', neutral: 'Chassis ink' }[role]}
+      colors={{
+        [role]: `var(--s84-${role})`,
+        container: `var(--s84-${role}-container)`,
+        'on-container': `var(--s84-on-${role}-container)`,
+        accent: `var(--s84-${role}-accent)`,
+      }}
+    />
+  ))}
+</ColorPalette>
+
+## Chassis surfaces
+
+<ColorPalette>
+  <ColorItem
+    title="Surfaces"
+    subtitle="Ivory ABS / warm charcoal"
+    colors={{
+      surface: 'var(--s84-surface)',
+      'container-low (well)': 'var(--s84-surface-container-low)',
+      container: 'var(--s84-surface-container)',
+      'container-high': 'var(--s84-surface-container-high)',
+    }}
+  />
+  <ColorItem
+    title="Ink & seams"
+    subtitle="Text and 1px borders"
+    colors={{
+      'on-surface': 'var(--s84-on-surface)',
+      'on-surface-variant': 'var(--s84-on-surface-variant)',
+      outline: 'var(--s84-outline)',
+      'outline-variant': 'var(--s84-outline-variant)',
+    }}
+  />
+</ColorPalette>
+
+## Typography
+
+Alata for display, PT Sans for body and Source Code Pro for silkscreen labels and codes. Each
+style is a `font` shorthand (`--s84-type-{name}`), a helper class (`.s84-{name}`) and a Sass mixin
+(`@include s84.type({name})`).
+
+<Typeset fontFamily="var(--s84-font-display)" fontSizes={[36, 28, 24, 20]} sampleText="Sign in to Bia" />
+<Typeset fontFamily="var(--s84-font-body)" fontSizes={[16, 14, 12]} sampleText="Insert your operator credentials or authenticate with a passkey." />
+<Typeset fontFamily="var(--s84-font-code)" fontSizes={[20, 12]} fontWeight={600} sampleText="AUTH-DECK // FLOW 8492 · 482-91" />
+
+| Name | Use |
+| --- | --- |
+| `display-lg`, `display-lg-mobile` | Hero headings |
+| `headline-lg`, `headline-md` | Page and dialog titles |
+| `title-md`, `label-lg` | Card titles, button labels |
+| `body-md`, `body-sm` | Text, hints |
+| `label-mono` | Silkscreen labels (`ID-01 // EMAIL`) |
+| `code-lg`, `code-sm` | One-time codes, ids, timestamps |
+
+## Spacing, shape and motion
+
+| Token | Value |
+| --- | --- |
+| `--s84-space-xs` … `--s84-space-2xl` | 4, 8, 16, 24, 32, 48 px |
+| `--s84-radius-xs` / `sm` / default / `md` / `lg` | 2, 4, 6, 8, 10 px |
+| `--s84-motion-press` | 90 ms detent press |
+| `--s84-motion-switch` | 140 ms deck switch |
+
+## Depth
+
+No blur and no glass. Depth comes from molded plastic layers:
+
+- **Raised** (`--s84-elevation-raised`, `@include s84.raised`): top bevel plus a hard 2px shadow. Cards and keycaps.
+- **Well** (`--s84-elevation-well`, `@include s84.well`): recessed inset, for inputs and meters.
+- **Press** (`@include s84.press`): keycaps drop 2px and the shadow collapses.

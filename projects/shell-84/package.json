@@ -1,0 +1,55 @@
+{
+  "name": "@xutyxd/shell-84",
+  "version": "0.0.0-development",
+  "description": "Angular component library on top of @angular/cdk with the Bia cassette-futurism design system: tokens, light/dark themes and ready-to-use components.",
+  "author": "Xuty",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xutyxd/shell-84.git"
+  },
+  "homepage": "https://github.com/xutyxd/shell-84#readme",
+  "bugs": {
+    "url": "https://github.com/xutyxd/shell-84/issues"
+  },
+  "keywords": [
+    "angular",
+    "angular-cdk",
+    "cdk",
+    "components",
+    "design-system",
+    "ui",
+    "shell-84"
+  ],
+  "peerDependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "exports": {
+    ".": {
+      "sass": "./_index.scss"
+    },
+    "./theme.css": {
+      "style": "./theme.css",
+      "default": "./theme.css"
+    },
+    "./fonts.css": {
+      "style": "./fonts/fonts.css",
+      "default": "./fonts/fonts.css"
+    },
+    "./fonts/*": "./fonts/*"
+  },
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

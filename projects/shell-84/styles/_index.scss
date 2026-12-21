@@ -1,0 +1,49 @@
+// Public Sass API of Shell 84.
+//
+//   @use '@xutyxd/shell-84' as s84;
+//   @include s84.theme();            // tokens + base styles (same as theme.css)
+//   .my-thing { @include s84.housing; @include s84.type(body-md); }
+@use '@angular/cdk';
+@use 'tokens';
+@forward 'mixins';
+@forward 'tokens' show tokens, $type-names;
+@use 'mixins';
+
+/// Everything an app needs: CDK structural styles, tokens, typography helpers and base styles.
+@mixin theme($base: true) {
+  @include cdk.overlay();
+  @include cdk.a11y-visually-hidden();
+  @include cdk.text-field-autosize();
+  @include tokens.tokens();
+
+  // Typography helpers: <h1 class="s84-headline-lg">.
+  @each $name in tokens.$type-names {
+    .s84-#{$name} {
+      @include mixins.type($name);
+    }
+  }
+  .s84-silkscreen {
+    @include mixins.silkscreen;
+  }
+  .s84-tabular {
+    @include mixins.tabular;
+  }
+
+  // Scrim used by modal overlays.
+  .s84-overlay-scrim {
+    background: var(--s84-scrim);
+  }
+
+  @if $base {
+    :where(body) {
+      margin: 0;
+      background: var(--s84-background);
+      color: var(--s84-on-background);
+      @include mixins.type(body-md);
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(code, kbd, samp, pre) {
+      font-family: var(--s84-font-code);
+    }
+  }
+}

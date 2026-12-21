@@ -1,0 +1,55 @@
+@use '../styles/mixins' as s84;
+
+.s84-snack-bar {
+  max-width: min(560px, calc(100vw - 32px));
+  animation: s84-snack-in var(--s84-motion-switch) both;
+}
+
+.s84-simple-snack-bar,
+.s84-snack-bar > * {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 4px var(--s84-space-xs) 4px var(--s84-space-md);
+  background: var(--s84-surface-container);
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius);
+  box-shadow:
+    inset 0 1px 0 var(--s84-bevel-color),
+    0 3px 0 var(--s84-shadow-color);
+  color: var(--s84-on-surface);
+}
+
+.s84-snack-bar__led {
+  @include s84.led;
+  flex: none;
+  background: var(--s84-c-accent);
+}
+
+.s84-snack-bar__icon {
+  flex: none;
+  color: var(--s84-c);
+  --s84-icon-size: 18px;
+}
+
+.s84-snack-bar__message {
+  flex: 1;
+  padding-block: var(--s84-space-xs);
+  padding-inline-end: var(--s84-space-sm);
+  @include s84.type(body-md);
+}
+
+@keyframes s84-snack-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s84-snack-bar {
+    animation: none;
+  }
+}

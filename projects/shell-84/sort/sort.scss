@@ -1,0 +1,54 @@
+@use '../styles/mixins' as s84;
+
+.s84-sort-header {
+  padding-inline-end: var(--s84-space-sm);
+}
+
+.s84-sort-header__button {
+  @include s84.button-reset;
+  @include s84.focus-ring(2px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s84-space-xs);
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border-radius: var(--s84-radius-xs);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    color: var(--s84-on-surface);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  .s84-sort-header--end & {
+    flex-direction: row-reverse;
+  }
+}
+
+.s84-sort-header__arrow {
+  opacity: 0;
+  transition:
+    opacity var(--s84-motion-switch),
+    transform var(--s84-motion-switch);
+
+  .s84-sort-header__button:hover:not(:disabled) &,
+  .s84-sort-header__button:focus-visible & {
+    opacity: 0.45;
+  }
+
+  .s84-sort-header--sorted & {
+    opacity: 1 !important;
+    color: var(--s84-primary);
+  }
+}
+
+.s84-sort-header--sorted {
+  color: var(--s84-on-surface);
+}

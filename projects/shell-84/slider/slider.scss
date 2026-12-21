@@ -1,0 +1,139 @@
+@use '../styles/mixins' as s84;
+
+$thumb-w: 14px;
+$thumb-h: 24px;
+
+@mixin _thumb {
+  box-sizing: border-box;
+  width: $thumb-w;
+  height: $thumb-h;
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-xs);
+  // Fader cap with a center groove.
+  background:
+    linear-gradient(var(--s84-outline), var(--s84-outline)) center / 6px 2px no-repeat,
+    var(--s84-keycap);
+  box-shadow:
+    inset 0 1px 0 var(--s84-bevel-color),
+    0 2px 0 var(--s84-shadow-color);
+  cursor: grab;
+}
+
+.s84-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-md);
+  min-width: 120px;
+
+  &--disabled {
+    @include s84.disabled;
+  }
+}
+
+.s84-slider__track {
+  position: relative;
+  flex: 1;
+  height: $thumb-h + 4px;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 8px;
+    border-radius: var(--s84-radius-sm);
+    @include s84.well;
+  }
+}
+
+.s84-slider__fill {
+  position: absolute;
+  inset-inline-start: 2px;
+  height: 4px;
+  width: calc((100% - #{$thumb-w}) * var(--s84-slider-percent) + #{$thumb-w * 0.5} - 2px);
+  border-radius: var(--s84-radius-xs);
+  background: var(--s84-c-accent);
+  pointer-events: none;
+}
+
+.s84-slider__ticks {
+  position: absolute;
+  inset-inline: $thumb-w * 0.5;
+  top: calc(50% + 7px);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.s84-slider__tick {
+  width: 1px;
+  height: 4px;
+  background: var(--s84-outline);
+}
+
+.s84-slider__input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: 2px;
+    @include _thumb;
+  }
+  &::-moz-range-thumb {
+    @include _thumb;
+  }
+
+  &:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 0 var(--s84-bevel-color);
+  }
+  &:active::-moz-range-thumb {
+    cursor: grabbing;
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 0 var(--s84-bevel-color);
+  }
+
+  &:focus-visible {
+    outline: none;
+    &::-webkit-slider-thumb {
+      outline: 2px solid var(--s84-focus);
+      outline-offset: 2px;
+    }
+    &::-moz-range-thumb {
+      outline: 2px solid var(--s84-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.s84-slider__value {
+  min-width: 4ch;
+  padding: 2px var(--s84-space-sm);
+  border-radius: var(--s84-radius-xs);
+  @include s84.well;
+  @include s84.type(code-sm);
+  @include s84.tabular;
+  text-align: center;
+  color: var(--s84-on-surface);
+}

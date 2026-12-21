@@ -1,0 +1,82 @@
+@use '../styles/mixins' as s84;
+
+.s84-slide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  color: var(--s84-on-surface);
+  vertical-align: middle;
+
+  &--before {
+    flex-direction: row-reverse;
+  }
+  &--disabled {
+    @include s84.disabled;
+  }
+}
+
+.s84-slide-toggle__switch {
+  @include s84.button-reset;
+  @include s84.focus-ring;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: var(--s84-radius-sm);
+  @include s84.well;
+  transition:
+    background-color var(--s84-motion-switch),
+    border-color var(--s84-motion-switch);
+
+  .s84-slide-toggle--checked & {
+    background: var(--s84-c-container);
+    border-color: var(--s84-c-accent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.s84-slide-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-xs);
+  background: var(--s84-keycap);
+  @include s84.raised;
+  box-shadow:
+    inset 0 1px 0 var(--s84-bevel-color),
+    0 1px 0 var(--s84-shadow-color);
+  transition: transform var(--s84-motion-switch);
+
+  .s84-slide-toggle--checked & {
+    transform: translateX(18px);
+  }
+}
+
+.s84-slide-toggle__led {
+  @include s84.led(6px);
+  background: var(--s84-outline);
+
+  .s84-slide-toggle--checked & {
+    background: var(--s84-c-accent);
+  }
+}
+
+.s84-slide-toggle__label {
+  @include s84.type(body-md);
+  cursor: pointer;
+
+  &:empty {
+    display: none;
+  }
+}

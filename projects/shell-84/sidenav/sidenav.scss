@@ -1,0 +1,103 @@
+@use '../styles/mixins' as s84;
+
+.s84-sidenav-container {
+  --s84-sidenav-width: 280px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.s84-sidenav {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  width: var(--s84-sidenav-width);
+  max-width: calc(100% - 56px);
+  box-sizing: border-box;
+  background: var(--s84-surface-container);
+  border-inline-end: 1px solid var(--s84-outline);
+  color: var(--s84-on-surface);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--s84-motion-switch),
+    visibility 0s var(--s84-motion-switch);
+  outline: none;
+
+  &--end {
+    inset-inline: auto 0;
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--s84-outline);
+    transform: translateX(100%);
+  }
+
+  &--opened {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--s84-motion-switch);
+  }
+
+  &--over {
+    z-index: 4;
+    box-shadow: 4px 0 0 var(--s84-shadow-color);
+
+    &.s84-sidenav--end {
+      box-shadow: -4px 0 0 var(--s84-shadow-color);
+    }
+  }
+}
+
+[dir='rtl'] .s84-sidenav {
+  transform: translateX(100%);
+  &--end {
+    transform: translateX(-100%);
+  }
+  &--opened {
+    transform: none;
+  }
+}
+
+.s84-sidenav__inner {
+  height: 100%;
+  overflow: auto;
+}
+
+.s84-sidenav-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  overflow: auto;
+  margin-inline-start: var(--s84-sidenav-push-start, 0);
+  margin-inline-end: var(--s84-sidenav-push-end, 0);
+  transition: margin var(--s84-motion-switch);
+}
+
+.s84-sidenav-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--s84-scrim);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--s84-motion-switch),
+    visibility 0s var(--s84-motion-switch);
+
+  &--visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--s84-motion-switch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s84-sidenav,
+  .s84-sidenav-content,
+  .s84-sidenav-scrim {
+    transition: none;
+  }
+}

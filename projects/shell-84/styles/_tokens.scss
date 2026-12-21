@@ -1,0 +1,164 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Design tokens of the Bia cassette identity, exposed as CSS custom properties.
+// Every color is declared with `light-dark()`, so the active `color-scheme` of the element
+// that *uses* the token decides the value. That is what makes `.s84-dark` work on any subtree.
+
+$_type-scale: (
+  display-lg: (display, 36px, 42px, 400, -0.5px),
+  display-lg-mobile: (display, 28px, 34px, 400, -0.25px),
+  headline-lg: (display, 24px, 30px, 400, -0.2px),
+  headline-md: (display, 20px, 26px, 400, 0),
+  title-md: (body, 16px, 22px, 700, 0),
+  body-md: (body, 14px, 20px, 400, 0),
+  body-sm: (body, 12px, 18px, 400, 0),
+  label-lg: (body, 14px, 20px, 700, 0),
+  label-mono: (code, 12px, 16px, 600, 0.8px),
+  code-lg: (code, 20px, 28px, 600, 2px),
+  code-sm: (code, 12px, 18px, 500, 0),
+);
+
+/// Names of the type scale, usable with `s84.type($name)`.
+$type-names: map.keys($_type-scale);
+
+@function type-scale() {
+  @return $_type-scale;
+}
+
+@mixin _role($name, $accent, $light, $dark) {
+  // $light / $dark: (role, on-role, container, on-container)
+  --s84-#{$name}: light-dark(#{list.nth($light, 1)}, #{list.nth($dark, 1)});
+  --s84-on-#{$name}: light-dark(#{list.nth($light, 2)}, #{list.nth($dark, 2)});
+  --s84-#{$name}-container: light-dark(#{list.nth($light, 3)}, #{list.nth($dark, 3)});
+  --s84-on-#{$name}-container: light-dark(#{list.nth($light, 4)}, #{list.nth($dark, 4)});
+  // Pastel hardware accent: borders, LEDs and tape segments. Same in both schemes.
+  --s84-#{$name}-accent: #{$accent};
+  // Short hard offset shadow under filled keycaps and under tonal keycaps.
+  --s84-#{$name}-shadow: light-dark(#{list.nth($light, 4)}, #0d0c0a);
+  --s84-#{$name}-tonal-shadow: light-dark(#{$accent}, #0d0c0a);
+}
+
+@mixin tokens() {
+  :root {
+    color-scheme: light dark;
+
+    // Raw hardware palette.
+    --s84-mint: #6fa894;
+    --s84-mint-fill: #dceee7;
+    --s84-coral: #c97a63;
+    --s84-coral-fill: #f6e3dc;
+    --s84-lavender: #7d74a8;
+    --s84-lavender-fill: #e7e4f2;
+    --s84-amber: #b8924a;
+    --s84-amber-fill: #f5ecd6;
+    --s84-ivory-abs: #f3efe6;
+    --s84-deck-well: #eae4d7;
+    --s84-chassis-border: #c8c0b0;
+
+    // Semantic roles. Mint = primary, lavender = secondary, amber = tertiary, coral = error.
+    @include _role(primary, #6fa894,
+      (#2f6857, #ffffff, #dceee7, #1b4336), (#6fa894, #10241d, #213830, #b9ded1));
+    @include _role(secondary, #7d74a8,
+      (#524a7a, #ffffff, #e7e4f2, #322c52), (#a59dd0, #1f1b33, #2b273d, #e7e4f2));
+    @include _role(tertiary, #b8924a,
+      (#7a5d24, #ffffff, #f5ecd6, #4d3911), (#d4ae66, #2b2009, #362c19, #f5ecd6));
+    @include _role(error, #c97a63,
+      (#9e4632, #ffffff, #f6e3dc, #6b2a1b), (#d88c76, #2e120b, #3b241e, #f6e3dc));
+
+    // Chassis surfaces.
+    --s84-background: light-dark(#f3efe6, #1e1d1a);
+    --s84-on-background: light-dark(#23211c, #eae4d7);
+    --s84-surface: light-dark(#f3efe6, #1e1d1a);
+    --s84-surface-container: light-dark(#f8f5ee, #262420);
+    --s84-surface-container-low: light-dark(#eae4d7, #161513);
+    --s84-surface-container-high: light-dark(#e2dacb, #302d28);
+    --s84-on-surface: light-dark(#23211c, #eae4d7);
+    --s84-on-surface-variant: light-dark(#5a554c, #a8a092);
+    --s84-outline: light-dark(#c8c0b0, #46423a);
+    --s84-outline-variant: light-dark(#d8d1c4, #35322c);
+
+    // Keycaps sit one step above the chassis; on dark chassis that means the high container.
+    --s84-keycap: light-dark(#f8f5ee, #302d28);
+    --s84-keycap-hover: light-dark(#f3efe6, #3a3731);
+
+    // Neutral role, used by the default keycap and by `color="neutral"`.
+    --s84-neutral: light-dark(#23211c, #eae4d7);
+    --s84-on-neutral: light-dark(#f8f5ee, #1e1d1a);
+    --s84-neutral-container: light-dark(#f8f5ee, #302d28);
+    --s84-on-neutral-container: light-dark(#23211c, #eae4d7);
+    --s84-neutral-accent: light-dark(#c8c0b0, #46423a);
+    --s84-neutral-shadow: light-dark(#0d0c0a, #0d0c0a);
+    --s84-neutral-tonal-shadow: light-dark(#c8c0b0, #0d0c0a);
+
+    // Depth: molded plastic, never blur.
+    --s84-shadow-color: light-dark(#c8c0b0, #0d0c0a);
+    --s84-bevel-color: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.06));
+    --s84-inset-color: light-dark(rgb(35 33 28 / 0.08), rgb(0 0 0 / 0.35));
+    --s84-elevation-raised: inset 0 1px 0 var(--s84-bevel-color), 0 2px 0 var(--s84-shadow-color);
+    --s84-elevation-well: inset 0 1px 2px var(--s84-inset-color);
+    --s84-scrim: light-dark(rgb(35 33 28 / 0.36), rgb(0 0 0 / 0.6));
+
+    // Focus is always lavender.
+    --s84-focus: light-dark(#7d74a8, #a59dd0);
+    --s84-focus-halo: light-dark(rgb(125 116 168 / 0.3), rgb(165 157 208 / 0.3));
+
+    // Typography.
+    --s84-font-display: 'Alata', 'PT Sans', system-ui, sans-serif;
+    --s84-font-body: 'PT Sans', system-ui, sans-serif;
+    --s84-font-code: 'Source Code Pro', ui-monospace, monospace;
+    @each $name, $t in $_type-scale {
+      --s84-type-#{$name}: #{list.nth($t, 4)} #{list.nth($t, 2)}/#{list.nth($t, 3)} var(--s84-font-#{list.nth($t, 1)});
+      $tracking: list.nth($t, 5);
+      @if $tracking == 0 {
+        $tracking: normal;
+      }
+      --s84-type-#{$name}-tracking: #{$tracking};
+    }
+
+    // 4px / 8px hardware grid.
+    --s84-space-xs: 4px;
+    --s84-space-sm: 8px;
+    --s84-space-md: 16px;
+    --s84-space-lg: 24px;
+    --s84-space-xl: 32px;
+    --s84-space-2xl: 48px;
+
+    // Chamfered ABS corners.
+    --s84-radius-xs: 2px;
+    --s84-radius-sm: 4px;
+    --s84-radius: 6px;
+    --s84-radius-md: 8px;
+    --s84-radius-lg: 10px;
+    --s84-radius-full: 9999px;
+
+    // Mechanical detents.
+    --s84-motion-press: 90ms cubic-bezier(0.2, 0, 0, 1);
+    --s84-motion-switch: 140ms ease-out;
+
+    // Layout widths from the reference consoles.
+    --s84-width-deck: 520px;
+    --s84-width-console: 960px;
+  }
+
+  // Scheme overrides. Put them on <html> or on any subtree.
+  .s84-light {
+    color-scheme: light;
+  }
+  .s84-dark {
+    color-scheme: dark;
+  }
+
+  // Color roles mapped to the generic `--s84-c-*` variables that components consume.
+  @each $role in (primary, secondary, tertiary, error, neutral) {
+    .s84-color-#{$role} {
+      --s84-c: var(--s84-#{$role});
+      --s84-c-on: var(--s84-on-#{$role});
+      --s84-c-container: var(--s84-#{$role}-container);
+      --s84-c-on-container: var(--s84-on-#{$role}-container);
+      --s84-c-accent: var(--s84-#{$role}-accent);
+      --s84-c-shadow: var(--s84-#{$role}-shadow);
+      --s84-c-tonal-shadow: var(--s84-#{$role}-tonal-shadow);
+    }
+  }
+}

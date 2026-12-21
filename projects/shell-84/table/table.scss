@@ -1,0 +1,101 @@
+@use '../styles/mixins' as s84;
+
+.s84-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  text-align: start;
+  color: var(--s84-on-surface);
+  @include s84.type(body-md);
+
+  &--fixed {
+    table-layout: fixed;
+  }
+
+  caption {
+    padding: var(--s84-space-sm) var(--s84-space-lg);
+    @include s84.silkscreen;
+    text-align: start;
+    caption-side: top;
+  }
+}
+
+.s84-table-sticky {
+  position: sticky !important;
+  z-index: 1;
+}
+
+.s84-header-row {
+  background: var(--s84-surface-container-low);
+  border-bottom: 1px solid var(--s84-outline);
+}
+
+.s84-header-cell {
+  height: 40px;
+  padding: var(--s84-space-sm) var(--s84-space-lg);
+  @include s84.type(label-mono);
+  text-transform: uppercase;
+  color: var(--s84-on-surface-variant);
+  text-align: start;
+  white-space: nowrap;
+  background: inherit;
+}
+
+.s84-row + .s84-row,
+.s84-footer-row {
+  border-top: 1px solid var(--s84-outline-variant);
+}
+
+.s84-cell,
+.s84-footer-cell {
+  padding: var(--s84-space-md) var(--s84-space-lg);
+  vertical-align: middle;
+  background: inherit;
+}
+
+.s84-table--dense {
+  .s84-cell,
+  .s84-footer-cell {
+    padding-block: var(--s84-space-sm);
+  }
+}
+
+// Monospace data such as ids and timestamps.
+.s84-cell--mono {
+  @include s84.type(code-sm);
+  @include s84.tabular;
+}
+
+.s84-cell--muted {
+  color: var(--s84-on-surface-variant);
+}
+
+.s84-cell--end {
+  text-align: end;
+}
+
+.s84-table--interactive .s84-row:not(.s84-no-data-row) {
+  cursor: pointer;
+  transition: background-color var(--s84-motion-press);
+
+  &:hover {
+    background: var(--s84-surface-container-high);
+  }
+}
+
+.s84-row--selected,
+.s84-table--interactive .s84-row--selected:hover {
+  background: var(--s84-primary-container);
+  color: var(--s84-on-primary-container);
+}
+
+.s84-no-data-cell {
+  padding: var(--s84-space-xl) var(--s84-space-lg);
+  text-align: center;
+  color: var(--s84-on-surface-variant);
+}
+
+// Horizontal scroller for wide tables inside cards.
+.s84-table-container {
+  overflow-x: auto;
+}

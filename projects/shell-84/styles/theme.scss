@@ -1,0 +1,4 @@
+// Prebuilt stylesheet, compiled to `theme.css` when the package is built.
+@use 'index' as s84;
+
+@include s84.theme();

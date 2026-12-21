@@ -1,0 +1,79 @@
+@use '../styles/mixins' as s84;
+
+.s84-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-sm);
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s84-space-md);
+  }
+}
+
+.s84-radio {
+  display: inline-flex;
+  color: var(--s84-on-surface);
+}
+
+.s84-radio__container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  cursor: pointer;
+  @include s84.type(body-md);
+
+  .s84-radio--disabled & {
+    @include s84.disabled;
+  }
+}
+
+.s84-radio__ring {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  @include s84.well;
+
+  .s84-radio--checked & {
+    border-color: var(--s84-c-accent);
+    background: var(--s84-c-container);
+  }
+
+  &:has(.s84-radio__input:focus-visible) {
+    outline: 2px solid var(--s84-focus);
+    outline-offset: 2px;
+  }
+}
+
+.s84-radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.s84-radio__led {
+  @include s84.led;
+  background: var(--s84-c-accent);
+  transform: scale(0);
+  transition: transform var(--s84-motion-press);
+  pointer-events: none;
+
+  .s84-radio--checked & {
+    transform: scale(1);
+  }
+}
+
+.s84-radio__label:empty {
+  display: none;
+}

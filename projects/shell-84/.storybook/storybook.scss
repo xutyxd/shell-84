@@ -1,0 +1,163 @@
+// Storybook-only chrome: lets the canvas follow the active scheme.
+html,
+body,
+.sb-show-main {
+  background: var(--s84-background);
+}
+
+.sb-main-padded {
+  padding: var(--s84-space-xl) !important;
+}
+
+// Story layout helpers.
+.s84-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s84-space-md);
+}
+
+.s84-story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-lg);
+}
+
+.s84-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--s84-space-lg);
+}
+
+// "Pages" stories: the Bia reference screens.
+.bia-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.bia-main {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--s84-space-2xl) var(--s84-space-md);
+
+  &--wide {
+    display: block;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+}
+
+.bia-deck {
+  width: 100%;
+  max-width: 440px;
+}
+
+.bia-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-primary);
+  color: var(--s84-on-primary);
+  font: var(--s84-type-label-mono);
+}
+
+.bia-flows {
+  display: flex;
+  gap: var(--s84-space-md);
+}
+
+.bia-flow {
+  font: var(--s84-type-label-mono);
+  letter-spacing: var(--s84-type-label-mono-tracking);
+  color: var(--s84-on-surface-variant);
+  text-decoration: none;
+
+  &[aria-current] {
+    color: var(--s84-on-surface);
+    text-decoration: underline;
+    text-decoration-color: var(--s84-primary);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.bia-title {
+  margin: 0;
+  color: var(--s84-on-surface);
+}
+
+.bia-muted {
+  margin: 0;
+  color: var(--s84-on-surface-variant);
+}
+
+.bia-spacer {
+  flex: 1;
+}
+
+.bia-form,
+.bia-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-md);
+}
+
+.bia-stack {
+  gap: var(--s84-space-lg);
+}
+
+.bia-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+
+  &--fill > * {
+    flex: 1;
+  }
+}
+
+.bia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s84-space-lg);
+}
+
+.bia-qr {
+  display: grid;
+  grid-template-columns: repeat(4, 12px);
+  gap: 2px;
+  flex: none;
+  padding: var(--s84-space-sm);
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-surface-container-low);
+
+  span {
+    width: 12px;
+    height: 12px;
+    border-radius: 1px;
+  }
+
+  .on {
+    background: var(--s84-on-surface);
+  }
+}
+
+.bia-codes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s84-space-sm);
+  padding: var(--s84-space-md);
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-surface-container-low);
+  box-shadow: var(--s84-elevation-well);
+  text-align: center;
+}

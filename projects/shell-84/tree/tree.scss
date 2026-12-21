@@ -1,0 +1,64 @@
+@use '../styles/mixins' as s84;
+
+.s84-tree {
+  display: block;
+  color: var(--s84-on-surface);
+  @include s84.type(body-md);
+}
+
+.s84-tree-node {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-xs);
+  min-height: 36px;
+  padding-inline-end: var(--s84-space-sm);
+  border-radius: var(--s84-radius-sm);
+  outline: none;
+  --s84-icon-size: 18px;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--s84-focus);
+  }
+
+  &--disabled {
+    @include s84.disabled;
+  }
+
+  // Leaf nodes line up with the text of expandable ones (toggle button width).
+  &:not([aria-expanded]) {
+    padding-inline-start: 36px;
+  }
+}
+
+.s84-nested-tree-node {
+  display: block;
+  min-height: 0;
+  padding: 0;
+
+  > .s84-tree-node__row {
+    display: flex;
+    align-items: center;
+    gap: var(--s84-space-xs);
+    min-height: 36px;
+  }
+
+  [s84TreeNodeOutlet],
+  .s84-tree-node__group {
+    padding-inline-start: 24px;
+    margin-inline-start: 13px;
+    border-inline-start: 1px solid var(--s84-outline-variant);
+  }
+}
+
+.s84-tree-chevron {
+  transition: transform var(--s84-motion-switch);
+
+  [aria-expanded='true'] > .s84-tree-node-toggle > &,
+  [aria-expanded='true'] > .s84-tree-node__row > .s84-tree-node-toggle > & {
+    transform: rotate(90deg);
+  }
+}
+
+[dir='rtl'] .s84-tree-chevron {
+  transform: scaleX(-1);
+}

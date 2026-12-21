@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "shell-84": {
+      "projectType": "library",
+      "root": "projects/shell-84",
+      "sourceRoot": "projects/shell-84",
+      "prefix": "s84",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/shell-84/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/shell-84/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shell-84/tsconfig.spec.json",
+            "setupFiles": [
+              "projects/shell-84/testing/test-setup.ts"
+            ]
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/shell-84/.storybook",
+            "browserTarget": "shell-84:build",
+            "tsConfig": "projects/shell-84/.storybook/tsconfig.json",
+            "styles": [
+              "projects/shell-84/styles/theme.scss",
+              "projects/shell-84/fonts/fonts.css",
+              "projects/shell-84/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/shell-84/.storybook",
+            "browserTarget": "shell-84:build",
+            "tsConfig": "projects/shell-84/.storybook/tsconfig.json",
+            "styles": [
+              "projects/shell-84/styles/theme.scss",
+              "projects/shell-84/fonts/fonts.css",
+              "projects/shell-84/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "outputDir": "storybook-static"
+          }
+        }
+      }
+    }
+  }
+}

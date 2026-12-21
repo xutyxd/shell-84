@@ -1,0 +1,39 @@
+@use '../styles/mixins' as s84;
+
+.s84-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s84-space-sm) var(--s84-space-lg);
+  padding: var(--s84-space-sm) var(--s84-space-md);
+  color: var(--s84-on-surface-variant);
+}
+
+.s84-paginator__size {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+}
+
+.s84-paginator__label {
+  @include s84.silkscreen;
+}
+
+.s84-paginator__select.s84-select--standalone {
+  flex: none;
+  width: 84px;
+  min-height: 32px;
+  @include s84.type(code-sm);
+}
+
+.s84-paginator__range {
+  @include s84.type(code-sm);
+  @include s84.tabular;
+  color: var(--s84-on-surface);
+}
+
+.s84-paginator__nav {
+  display: flex;
+  gap: 2px;
+}

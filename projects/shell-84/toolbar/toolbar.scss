@@ -1,0 +1,49 @@
+@use '../styles/mixins' as s84;
+
+.s84-toolbar {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--s84-space-md) var(--s84-space-xl);
+  @include s84.strip;
+  border-bottom-width: 1px;
+  color: var(--s84-on-surface);
+
+  &--footer {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+    padding-block: var(--s84-space-md);
+    @include s84.type(code-sm);
+    color: var(--s84-on-surface-variant);
+  }
+}
+
+.s84-toolbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s84-space-sm);
+  max-width: var(--s84-toolbar-max-width, none);
+  margin-inline: auto;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.s84-toolbar-row {
+  margin-top: var(--s84-space-sm);
+}
+
+.s84-toolbar-spacer {
+  flex: 1;
+}
+
+.s84-toolbar-brand {
+  @include s84.type(headline-md);
+  color: var(--s84-on-surface);
+}
+
+@media (max-width: 599px) {
+  .s84-toolbar {
+    padding-inline: var(--s84-space-md);
+  }
+}

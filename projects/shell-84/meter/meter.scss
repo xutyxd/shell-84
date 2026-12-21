@@ -1,0 +1,60 @@
+@use '../styles/mixins' as s84;
+
+.s84-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-xs);
+
+  &--well {
+    padding: var(--s84-space-md);
+    border-radius: var(--s84-radius-sm);
+    @include s84.well;
+
+    .s84-meter__tape {
+      background: var(--s84-surface-container);
+    }
+  }
+}
+
+.s84-meter__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s84-space-sm);
+}
+
+.s84-meter__label {
+  @include s84.silkscreen;
+}
+
+.s84-meter__value {
+  @include s84.type(label-mono);
+  @include s84.tabular;
+  text-transform: uppercase;
+  color: var(--s84-c-on-container);
+}
+
+.s84-meter__tape {
+  display: grid;
+  gap: var(--s84-space-xs);
+  padding: var(--s84-space-xs);
+  border: 1px solid var(--s84-outline);
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-surface-container-low);
+}
+
+.s84-meter__segment {
+  height: 8px;
+  border-radius: var(--s84-radius-xs);
+  background: var(--s84-surface-container-high);
+  transition: background-color var(--s84-motion-switch);
+
+  &--lit {
+    background: var(--s84-c-accent);
+  }
+}
+
+.s84-meter__hint {
+  @include s84.type(body-sm);
+  color: var(--s84-on-surface-variant);
+}

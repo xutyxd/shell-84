@@ -1,0 +1,105 @@
+@use '../styles/mixins' as s84;
+
+.s84-tab-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s84-space-lg);
+}
+
+.s84-tab-group__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s84-space-md);
+  padding-bottom: var(--s84-space-sm);
+  border-bottom: 1px solid var(--s84-outline);
+
+  > [s84TabGroupAside] {
+    @include s84.type(code-sm);
+    @include s84.tabular;
+    color: var(--s84-on-surface-variant);
+  }
+}
+
+.s84-tab-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s84-space-xs);
+  min-width: 0;
+
+  .s84-tab-group--stretch & {
+    flex: 1;
+    flex-wrap: nowrap;
+
+    .s84-tab-group__tab {
+      flex: 1;
+    }
+  }
+}
+
+.s84-tab-group__tab {
+  @include s84.button-reset;
+  @include s84.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s84-space-xs);
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--s84-space-md);
+  border: 1px solid transparent;
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-surface-container-low);
+  color: var(--s84-on-surface-variant);
+  @include s84.type(label-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  --s84-icon-size: 16px;
+  transition:
+    background-color var(--s84-motion-switch),
+    border-color var(--s84-motion-switch),
+    color var(--s84-motion-switch),
+    box-shadow var(--s84-motion-switch);
+
+  &:hover:not([aria-disabled='true']) {
+    border-color: var(--s84-outline);
+    color: var(--s84-on-surface);
+  }
+
+  &--active,
+  &--active:hover {
+    background: var(--s84-keycap);
+    border-color: var(--s84-outline);
+    color: var(--s84-on-surface);
+    @include s84.raised;
+  }
+
+  &[aria-disabled='true'] {
+    @include s84.disabled;
+  }
+}
+
+.s84-tab-group__panel {
+  outline: none;
+  animation: s84-deck-switch var(--s84-motion-switch);
+
+  &:focus-visible {
+    outline: 2px solid var(--s84-focus);
+    outline-offset: 4px;
+    border-radius: var(--s84-radius-xs);
+  }
+}
+
+@keyframes s84-deck-switch {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s84-tab-group__panel {
+    animation: none;
+  }
+}

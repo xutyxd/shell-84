@@ -1,0 +1,30 @@
+@use '../styles/mixins' as s84;
+
+.s84-tooltip-pane {
+  pointer-events: none;
+}
+
+.s84-tooltip {
+  display: block;
+  max-width: 260px;
+  padding: 4px var(--s84-space-sm);
+  border-radius: var(--s84-radius-sm);
+  background: var(--s84-on-surface);
+  color: var(--s84-surface);
+  box-shadow: 0 2px 0 var(--s84-shadow-color);
+  @include s84.type(body-sm);
+  overflow-wrap: anywhere;
+  animation: s84-tooltip-in var(--s84-motion-press) both;
+}
+
+@keyframes s84-tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s84-tooltip {
+    animation: none;
+  }
+}

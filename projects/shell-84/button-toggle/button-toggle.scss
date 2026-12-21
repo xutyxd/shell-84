@@ -1,0 +1,59 @@
+@use '../styles/mixins' as s84;
+
+.s84-button-toggle-group {
+  display: inline-flex;
+  gap: var(--s84-space-xs);
+  padding: var(--s84-space-xs);
+  border-radius: var(--s84-radius-sm);
+  @include s84.well;
+  vertical-align: middle;
+
+  &--vertical {
+    flex-direction: column;
+  }
+}
+
+.s84-button-toggle {
+  display: flex;
+}
+
+.s84-button-toggle__button {
+  @include s84.button-reset;
+  @include s84.focus-ring(1px);
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s84-space-xs);
+  min-height: 30px;
+  padding: 0 var(--s84-space-md);
+  border: 1px solid transparent;
+  border-radius: var(--s84-radius-xs);
+  color: var(--s84-on-surface-variant);
+  @include s84.type(label-lg);
+  --s84-icon-size: 18px;
+  transition:
+    background-color var(--s84-motion-switch),
+    color var(--s84-motion-switch);
+
+  .s84-button-toggle-group--mono & {
+    @include s84.type(label-mono);
+    text-transform: uppercase;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--s84-on-surface);
+    border-color: var(--s84-outline);
+  }
+
+  .s84-button-toggle--selected & {
+    background: var(--s84-keycap);
+    border-color: var(--s84-outline);
+    color: var(--s84-on-surface);
+    @include s84.raised;
+  }
+
+  &:disabled {
+    @include s84.disabled;
+  }
+}
