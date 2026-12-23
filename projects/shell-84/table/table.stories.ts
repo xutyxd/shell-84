@@ -6,8 +6,8 @@ import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
 import { S84Icon } from '@xutyxd/shell-84/icon';
 import { S84Input } from '@xutyxd/shell-84/input';
 import { S84Paginator } from '@xutyxd/shell-84/paginator';
-import { S84_SORT, S84Sort } from '@xutyxd/shell-84/sort';
-import { S84_TABLE, S84TableDataSource } from '@xutyxd/shell-84/table';
+import { S84_SORT, S84Sort, S84SortHeader } from '@xutyxd/shell-84/sort';
+import { S84_TABLE, S84TableDataSource, S84Table } from '@xutyxd/shell-84/table';
 import preview from '../.storybook/preview';
 
 interface Session {
@@ -95,6 +95,8 @@ class TableDemo {
 
 const meta = preview.meta({
   title: 'Components/Table',
+  component: S84Table,
+  subcomponents: { S84Sort, S84SortHeader, S84Paginator },
   parameters: {
     docs: {
       description: {

@@ -8,6 +8,7 @@ import preview from '../.storybook/preview';
 const meta = preview.meta({
   title: 'Components/Select',
   component: S84Select,
+  subcomponents: { S84Option, S84Optgroup },
   decorators: [
     moduleMetadata({ imports: [ReactiveFormsModule, S84Select, S84Option, S84Optgroup, ...S84_FORM_FIELD_DIRECTIVES] }),
   ],

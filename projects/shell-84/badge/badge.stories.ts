@@ -7,6 +7,7 @@ import preview from '../.storybook/preview';
 const meta = preview.meta({
   title: 'Components/Badge & LED',
   component: S84Badge,
+  subcomponents: { S84Led, S84BadgeDirective },
   decorators: [moduleMetadata({ imports: [S84Badge, S84Led, S84BadgeDirective, S84IconButton, S84Icon] })],
   parameters: {
     docs: {

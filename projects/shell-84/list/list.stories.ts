@@ -2,11 +2,19 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Badge } from '@xutyxd/shell-84/badge';
 import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_LIST } from '@xutyxd/shell-84/list';
+import {
+  S84_LIST,
+  S84List,
+  S84ListItem,
+  S84SelectionList,
+  S84ListOption,
+} from '@xutyxd/shell-84/list';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/List',
+  component: S84List,
+  subcomponents: { S84ListItem, S84SelectionList, S84ListOption },
   decorators: [moduleMetadata({ imports: [ReactiveFormsModule, ...S84_LIST, S84Icon, S84Badge] })],
   parameters: {
     docs: {

@@ -1,10 +1,12 @@
 import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_TABS } from '@xutyxd/shell-84/tabs';
+import { S84_TABS, S84TabGroup, S84Tab, S84TabNavBar, S84TabLink } from '@xutyxd/shell-84/tabs';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Tabs',
+  component: S84TabGroup,
+  subcomponents: { S84Tab, S84TabNavBar, S84TabLink },
   decorators: [moduleMetadata({ imports: [...S84_TABS, S84Icon] })],
   parameters: {
     docs: {

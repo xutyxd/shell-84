@@ -6,6 +6,7 @@ import preview from '../.storybook/preview';
 const meta = preview.meta({
   title: 'Components/Button',
   component: S84Button,
+  subcomponents: { S84IconButton },
   decorators: [moduleMetadata({ imports: [S84Button, S84IconButton, S84Icon] })],
   argTypes: {
     appearanceInput: {

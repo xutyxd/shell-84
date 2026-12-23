@@ -6,6 +6,7 @@ import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Tooltip',
+  component: S84Tooltip,
   decorators: [moduleMetadata({ imports: [S84Tooltip, S84Button, S84IconButton, S84Icon] })],
   parameters: {
     docs: {

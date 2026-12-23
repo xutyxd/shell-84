@@ -9,6 +9,11 @@
   min-width: 0;
   text-align: start;
 
+  // Before the appearances and with no extra specificity, so it never drops their housing.
+  &:where(a, button) {
+    @include s84.button-reset;
+  }
+
   &--raised {
     @include s84.housing;
   }
@@ -27,7 +32,6 @@
 
   &:is(a, button),
   &--interactive {
-    @include s84.button-reset;
     @include s84.focus-ring;
     cursor: pointer;
     transition:
@@ -43,13 +47,6 @@
       transform: translateY(2px);
       box-shadow: inset 0 1px 0 var(--s84-bevel-color);
     }
-  }
-
-  // Button resets would otherwise drop the housing.
-  &:is(a, button).s84-card--raised,
-  &:is(a, button).s84-card--outlined {
-    border: 1px solid var(--s84-outline);
-    background: var(--s84-surface-container);
   }
 }
 

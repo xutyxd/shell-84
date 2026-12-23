@@ -1,5 +1,28 @@
 # Shell 84
 
+<p align="center">
+  <a href="https://xutyxd.github.io/shell-84/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xutyxd/shell-84/main/assets/hero-dark.svg">
+      <img alt="Shell 84: Angular components with a cassette-futurism finish" src="https://raw.githubusercontent.com/xutyxd/shell-84/main/assets/hero-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@xutyxd/shell-84"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/shell-84?style=flat-square&labelColor=23211c&color=6fa894"></a>
+  <a href="https://github.com/xutyxd/shell-84/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/shell-84/main.yml?branch=main&style=flat-square&labelColor=23211c"></a>
+  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-c97a63?style=flat-square&labelColor=23211c">
+  <a href="https://github.com/xutyxd/shell-84/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-b8924a?style=flat-square&labelColor=23211c"></a>
+</p>
+
+<p align="center">
+  <a href="https://xutyxd.github.io/shell-84/"><b>Showcase</b></a> ·
+  <a href="https://xutyxd.github.io/shell-84/?path=/story/gallery--components"><b>Components</b></a> ·
+  <a href="https://xutyxd.github.io/shell-84/?path=/docs/foundations--docs"><b>Foundations</b></a> ·
+  <a href="https://www.npmjs.com/package/@xutyxd/shell-84"><b>npm</b></a>
+</p>
+
 Angular components for the **Bia cassette identity** design system, built on `@angular/cdk`.
 It looks like a warm ivory chassis with recessed wells, 1px seams and keycaps with a hard
 shadow, and it supports light and dark mode out of the box. The API follows Angular Material:
@@ -9,6 +32,13 @@ shadow, and it supports light and dark mode out of the box. The API follows Angu
 - One entry point per component: `@xutyxd/shell-84/button`, `@xutyxd/shell-84/dialog`…
 - Themed with CSS custom properties (`--s84-*`) and `light-dark()`, with no runtime theming code.
 - Fonts (Alata, PT Sans, Source Code Pro, Material Symbols) are bundled, so there are no external requests.
+
+<a href="https://xutyxd.github.io/shell-84/?path=/story/gallery--components">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xutyxd/shell-84/main/assets/gallery-dark.png">
+    <img alt="Gallery of Shell 84 components: buttons, badges, menus, form fields and selection controls" src="https://raw.githubusercontent.com/xutyxd/shell-84/main/assets/gallery-light.png" width="100%">
+  </picture>
+</a>
 
 ## Install
 
@@ -152,8 +182,7 @@ use another date library, provide your own adapter.
 | `table`, `sort`, `paginator` | `S84_TABLE`, `S84TableDataSource`, `S84_SORT`, `S84Paginator` |
 | `dialog`, `bottom-sheet`, `snackbar`, `tooltip` | `S84Dialog`, `S84BottomSheet`, `S84SnackBar`, `S84Tooltip` |
 
-Each component, with live examples and its full API, is in Storybook (`npm run storybook` in the
-repository).
+Live examples and the API of every component are in the [showcase](https://xutyxd.github.io/shell-84/).
 
 ## License
 

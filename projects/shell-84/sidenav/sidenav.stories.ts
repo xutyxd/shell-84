@@ -2,11 +2,13 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Button } from '@xutyxd/shell-84/button';
 import { S84Icon } from '@xutyxd/shell-84/icon';
 import { S84_LIST } from '@xutyxd/shell-84/list';
-import { S84_SIDENAV } from '@xutyxd/shell-84/sidenav';
+import { S84_SIDENAV, S84Sidenav, S84SidenavContainer } from '@xutyxd/shell-84/sidenav';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Sidenav',
+  component: S84Sidenav,
+  subcomponents: { S84SidenavContainer },
   decorators: [moduleMetadata({ imports: [...S84_SIDENAV, ...S84_LIST, S84Button, S84Icon] })],
   args: { mode: 'side', position: 'start' },
   argTypes: {

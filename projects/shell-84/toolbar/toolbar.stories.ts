@@ -2,11 +2,12 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Badge, S84Led } from '@xutyxd/shell-84/badge';
 import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
 import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_TOOLBAR } from '@xutyxd/shell-84/toolbar';
+import { S84_TOOLBAR, S84Toolbar } from '@xutyxd/shell-84/toolbar';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Toolbar',
+  component: S84Toolbar,
   decorators: [moduleMetadata({ imports: [...S84_TOOLBAR, S84Button, S84IconButton, S84Icon, S84Led, S84Badge] })],
   parameters: {
     layout: 'fullscreen',

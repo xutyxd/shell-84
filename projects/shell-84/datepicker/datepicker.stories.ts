@@ -1,6 +1,12 @@
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { S84_DATEPICKER, S84Calendar } from '@xutyxd/shell-84/datepicker';
+import {
+  S84_DATEPICKER,
+  S84Calendar,
+  S84Datepicker,
+  S84DatepickerInput,
+  S84DatepickerToggle,
+} from '@xutyxd/shell-84/datepicker';
 import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
 import { S84Input } from '@xutyxd/shell-84/input';
 import preview from '../.storybook/preview';
@@ -10,6 +16,8 @@ const inDays = (days: number) => new Date(today.getFullYear(), today.getMonth(),
 
 const meta = preview.meta({
   title: 'Components/Datepicker',
+  component: S84Datepicker,
+  subcomponents: { S84DatepickerInput, S84DatepickerToggle, S84Calendar },
   decorators: [
     moduleMetadata({ imports: [ReactiveFormsModule, ...S84_DATEPICKER, S84Calendar, S84Input, ...S84_FORM_FIELD_DIRECTIVES] }),
   ],

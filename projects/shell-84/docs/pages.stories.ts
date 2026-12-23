@@ -312,6 +312,7 @@ class AccountSettingsPage {
 
 const meta = preview.meta({
   title: 'Pages/Bia identity portal',
+  tags: ['!autodocs'],
   parameters: {
     layout: 'fullscreen',
     docs: {

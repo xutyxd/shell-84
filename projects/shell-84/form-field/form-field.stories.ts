@@ -3,7 +3,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Button } from '@xutyxd/shell-84/button';
 import { S84CopyButton } from '@xutyxd/shell-84/clipboard';
 import { S84Option } from '@xutyxd/shell-84/core';
-import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
+import { S84_FORM_FIELD_DIRECTIVES, S84FormField } from '@xutyxd/shell-84/form-field';
 import { S84Icon } from '@xutyxd/shell-84/icon';
 import { S84Input, S84PasswordToggle } from '@xutyxd/shell-84/input';
 import { S84Select } from '@xutyxd/shell-84/select';
@@ -11,6 +11,8 @@ import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Form field',
+  component: S84FormField,
+  subcomponents: { S84Input, S84PasswordToggle, S84CopyButton },
   decorators: [
     moduleMetadata({
       imports: [

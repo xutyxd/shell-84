@@ -6,6 +6,8 @@ import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Progress & meter',
+  component: S84ProgressBar,
+  subcomponents: { S84ProgressSpinner, S84Meter },
   decorators: [moduleMetadata({ imports: [S84ProgressBar, S84ProgressSpinner, S84Meter] })],
   parameters: {
     docs: {

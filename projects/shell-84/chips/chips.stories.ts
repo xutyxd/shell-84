@@ -1,11 +1,20 @@
 import { moduleMetadata } from '@storybook/angular-vite';
-import { S84_CHIPS, S84ChipInputEvent } from '@xutyxd/shell-84/chips';
+import {
+  S84_CHIPS,
+  S84ChipInputEvent,
+  S84Chip,
+  S84ChipSet,
+  S84ChipGrid,
+  S84ChipInput,
+} from '@xutyxd/shell-84/chips';
 import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
 import { S84Icon } from '@xutyxd/shell-84/icon';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Chips',
+  component: S84Chip,
+  subcomponents: { S84ChipSet, S84ChipGrid, S84ChipInput },
   decorators: [moduleMetadata({ imports: [...S84_CHIPS, ...S84_FORM_FIELD_DIRECTIVES, S84Icon] })],
   parameters: {
     docs: {

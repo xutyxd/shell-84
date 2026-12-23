@@ -1,12 +1,14 @@
 import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Badge } from '@xutyxd/shell-84/badge';
 import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
+import { S84_CARD, S84Card, S84CardHeader, S84CardActions } from '@xutyxd/shell-84/card';
 import { S84Icon } from '@xutyxd/shell-84/icon';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Card',
+  component: S84Card,
+  subcomponents: { S84CardHeader, S84CardActions },
   decorators: [moduleMetadata({ imports: [...S84_CARD, S84Button, S84Badge, S84Icon] })],
   parameters: {
     docs: {

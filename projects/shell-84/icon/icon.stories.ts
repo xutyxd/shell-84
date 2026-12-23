@@ -5,6 +5,8 @@ import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Icon & divider',
+  component: S84Icon,
+  subcomponents: { S84Divider },
   decorators: [moduleMetadata({ imports: [S84Icon, S84Divider] })],
   parameters: {
     docs: {
@@ -15,7 +17,7 @@ const meta = preview.meta({
       },
     },
   },
-  args: { name: 'passkey', fill: false, weight: 400, size: 24 },
+  args: { name: 'passkey', fill: false, weight: 400, size: 24 } as Record<string, unknown>,
   argTypes: { weight: { control: { type: 'range', min: 100, max: 700, step: 100 } } },
 });
 

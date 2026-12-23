@@ -9,8 +9,13 @@ const CDK = ['a11y', 'accordion', 'bidi', 'clipboard', 'coercion', 'collections'
 
 export default defineMain({
   stories: ['../docs/**/*.mdx', '../**/*.stories.ts'],
+  // Logo and favicon, served from the root of the site.
+  staticDirs: ['../../../assets'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: '@storybook/angular-vite',
+  // Keeps private members out of the API tables.
+  features: { docgenServer: true },
+  storySorts: [{ order: ['Introduction', 'Gallery', 'Foundations', 'Components', 'Pages'], method: 'alphabetical' }],
   core: { disableTelemetry: true },
   // Resolve entry points to their sources, so stories never need a library build.
   viteFinal: (config) => {

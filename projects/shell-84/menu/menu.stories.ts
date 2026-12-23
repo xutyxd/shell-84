@@ -2,11 +2,27 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
 import { S84Divider } from '@xutyxd/shell-84/divider';
 import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_MENU } from '@xutyxd/shell-84/menu';
+import {
+  S84_MENU,
+  S84Menu,
+  S84MenuItem,
+  S84MenuItemCheckbox,
+  S84MenuItemRadio,
+  S84MenuTrigger,
+  S84ContextMenuTrigger,
+} from '@xutyxd/shell-84/menu';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Menu',
+  component: S84Menu,
+  subcomponents: {
+    S84MenuItem,
+    S84MenuItemCheckbox,
+    S84MenuItemRadio,
+    S84MenuTrigger,
+    S84ContextMenuTrigger,
+  },
   decorators: [moduleMetadata({ imports: [...S84_MENU, S84Button, S84IconButton, S84Icon, S84Divider] })],
   parameters: {
     docs: {

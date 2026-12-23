@@ -8,6 +8,14 @@ import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Selection controls',
+  component: S84Checkbox,
+  subcomponents: {
+    S84RadioGroup,
+    S84RadioButton,
+    S84SlideToggle,
+    S84ButtonToggleGroup,
+    S84ButtonToggle,
+  },
   decorators: [
     moduleMetadata({
       imports: [

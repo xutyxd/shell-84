@@ -3,11 +3,13 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Button } from '@xutyxd/shell-84/button';
 import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
 import { S84Input } from '@xutyxd/shell-84/input';
-import { S84_STEPPER } from '@xutyxd/shell-84/stepper';
+import { S84_STEPPER, S84Stepper, S84Step } from '@xutyxd/shell-84/stepper';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Stepper',
+  component: S84Stepper,
+  subcomponents: { S84Step },
   decorators: [moduleMetadata({ imports: [ReactiveFormsModule, ...S84_STEPPER, ...S84_FORM_FIELD_DIRECTIVES, S84Input, S84Button] })],
   parameters: {
     docs: {

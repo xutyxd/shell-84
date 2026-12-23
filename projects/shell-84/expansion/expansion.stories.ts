@@ -1,10 +1,17 @@
 import { moduleMetadata } from '@storybook/angular-vite';
 import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_EXPANSION } from '@xutyxd/shell-84/expansion';
+import {
+  S84_EXPANSION,
+  S84ExpansionPanel,
+  S84Accordion,
+  S84ExpansionPanelHeader,
+} from '@xutyxd/shell-84/expansion';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({
   title: 'Components/Expansion panel',
+  component: S84ExpansionPanel,
+  subcomponents: { S84Accordion, S84ExpansionPanelHeader },
   decorators: [moduleMetadata({ imports: [...S84_EXPANSION, S84Button] })],
   parameters: {
     docs: {

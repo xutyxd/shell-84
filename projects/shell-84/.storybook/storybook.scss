@@ -161,3 +161,153 @@ body,
   box-shadow: var(--s84-elevation-well);
   text-align: center;
 }
+
+// "Gallery" story: every component at a glance.
+.gallery {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--s84-space-2xl) var(--s84-space-lg);
+  color: var(--s84-on-surface);
+
+  section {
+    margin-top: var(--s84-space-2xl);
+  }
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    margin-bottom: var(--s84-space-sm);
+  }
+
+  h2,
+  &__header p {
+    color: var(--s84-on-surface-variant);
+  }
+
+  h2 {
+    margin-bottom: var(--s84-space-md);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: var(--s84-space-lg);
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s84-space-md);
+  }
+
+  &__fill {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // Too tall for a card: show it scaled down.
+  &__calendar {
+    zoom: 0.5;
+    border: 1px solid var(--s84-outline);
+    border-radius: var(--s84-radius-md);
+    background: var(--s84-surface-container);
+  }
+
+  .gallery__sidenav {
+    --s84-sidenav-width: 130px;
+    flex: 1;
+    min-height: 0;
+    height: 120px;
+    border: 1px solid var(--s84-outline);
+    border-radius: var(--s84-radius-md);
+  }
+
+  &__snack {
+    display: flex;
+    align-items: center;
+    gap: var(--s84-space-sm);
+    padding: var(--s84-space-sm) var(--s84-space-md);
+    border: 1px solid var(--s84-outline);
+    border-radius: var(--s84-radius);
+    background: var(--s84-surface-container);
+    box-shadow: var(--s84-elevation-raised);
+  }
+
+  &__tooltip {
+    display: grid;
+    justify-items: center;
+    gap: var(--s84-space-sm);
+  }
+}
+
+.gallery .gallery-item {
+  --s84-card-padding: var(--s84-space-md);
+  position: relative;
+  height: 100%;
+
+  &__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s84-space-md);
+    height: 176px;
+    padding: var(--s84-space-md);
+    box-sizing: border-box;
+    overflow: hidden;
+    border-bottom: 1px solid var(--s84-outline);
+    background: var(--s84-surface-container-low);
+
+    > s84-form-field,
+    > s84-alert {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  // The whole card is the link.
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--s84-focus);
+        outline-offset: -2px;
+        border-radius: var(--s84-radius-md);
+      }
+    }
+  }
+}
+
+// Banner of the introduction, one image per scheme.
+.s84-hero {
+  width: 100%;
+  margin-bottom: var(--s84-space-lg);
+
+  .s84-dark &--light,
+  :root:not(.s84-dark) &--dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.s84-light) &--light {
+      display: none;
+    }
+
+    :root:not(.s84-light) &--dark {
+      display: inline;
+    }
+  }
+}

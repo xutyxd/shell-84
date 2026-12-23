@@ -52,6 +52,7 @@ class AutocompleteDemo {
 const meta = preview.meta({
   title: 'Components/Autocomplete',
   component: S84Autocomplete,
+  subcomponents: { S84AutocompleteTrigger },
   parameters: {
     docs: {
       description: {

@@ -3,8 +3,8 @@ import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
-
-type Scheme = 'light' | 'dark' | 'system';
+import { S84DocsContainer } from './docs-container';
+import type { Scheme } from './theme';
 
 /** Mirrors what `S84Theme` does: a class on <html> forces the scheme. */
 function applyScheme(scheme: Scheme) {
@@ -36,6 +36,8 @@ export default definePreview({
       },
     },
   },
+  // One docs page per component: description, live examples and API.
+  tags: ['autodocs'],
   initialGlobals: { scheme: 'light' },
   decorators: [
     (story, context) => {
@@ -46,12 +48,8 @@ export default definePreview({
   parameters: {
     layout: 'padded',
     backgrounds: { disable: true },
+    docs: { container: S84DocsContainer, toc: true },
     controls: { expanded: true, sort: 'requiredFirst' },
-    options: {
-      storySort: {
-        order: ['Introduction', 'Foundations', 'Components', 'Pages'],
-      },
-    },
     a11y: { test: 'todo' },
   },
 });

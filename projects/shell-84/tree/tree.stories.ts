@@ -1,7 +1,13 @@
 import { moduleMetadata } from '@storybook/angular-vite';
 import { S84IconButton } from '@xutyxd/shell-84/button';
 import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_TREE } from '@xutyxd/shell-84/tree';
+import {
+  S84_TREE,
+  S84Tree,
+  S84TreeNode,
+  S84TreeNodePadding,
+  S84TreeNodeToggle,
+} from '@xutyxd/shell-84/tree';
 import preview from '../.storybook/preview';
 
 interface Node {
@@ -31,6 +37,8 @@ const ORG: Node[] = [
 
 const meta = preview.meta({
   title: 'Components/Tree',
+  component: S84Tree,
+  subcomponents: { S84TreeNode, S84TreeNodePadding, S84TreeNodeToggle },
   decorators: [moduleMetadata({ imports: [...S84_TREE, S84IconButton, S84Icon] })],
   parameters: {
     docs: {

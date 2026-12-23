@@ -1,0 +1,223 @@
+<main class="gallery">
+  <header class="gallery__header">
+    <h1 class="s84-display-lg">Components</h1>
+    <p class="s84-body-md">Every part of the deck, live. Open one for its examples and API.</p>
+  </header>
+
+  <section>
+    <h2 class="s84-label-mono">SIDE A // Actions</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Button" page="button" text="Keycaps in five appearances, with icon buttons.">
+        <div class="s84-story-row">
+          <button s84-button="filled">Record</button>
+          <button s84-button>Play</button>
+          <button s84-icon-button="tonal" color="error" aria-label="Eject"><s84-icon>eject</s84-icon></button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Badge & LED" page="badge-led" text="Status pills, LEDs and counters.">
+        <div class="s84-story-row">
+          <s84-badge color="primary">Current</s84-badge>
+          <s84-badge color="tertiary">Expiring</s84-badge>
+          <button s84-icon-button aria-label="Alerts" s84Badge="3"><s84-icon>notifications</s84-icon></button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Icon & divider" page="icon-divider" text="Material Symbols, bundled, and 1px seams.">
+        <div class="s84-story-row">
+          <s84-icon [size]="28">passkey</s84-icon><s84-icon [size]="28">shield</s84-icon>
+          <s84-divider vertical style="height: 32px" />
+          <s84-icon fill [size]="28">key</s84-icon><s84-icon fill [size]="28">devices</s84-icon>
+        </div>
+      </gallery-item>
+      <gallery-item name="Menu" page="menu" text="Menus, submenus and context menus.">
+        <s84-menu>
+          <button s84-menu-item><s84-icon>edit</s84-icon> Rename</button>
+          <button s84-menu-item><s84-icon>tune</s84-icon> Preferences</button>
+          <button s84-menu-item color="error"><s84-icon>delete</s84-icon> Remove key</button>
+        </s84-menu>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="s84-label-mono">SIDE A // Forms</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Form field & input" page="form-field" text="Labels, hints, errors, prefixes and copy keys.">
+        <s84-form-field>
+          <s84-label>KEY-02 // Passphrase</s84-label>
+          <input s84Input mono type="password" value="walkman-1984" #pass />
+          <button s84PasswordToggle s84FieldAction [for]="pass"></button>
+          <button s84FieldAction [s84CopyButton]="pass.value"></button>
+        </s84-form-field>
+      </gallery-item>
+      <gallery-item name="Select" page="select" text="Single or multiple, with groups and typeahead.">
+        <s84-form-field>
+          <s84-label>NODE-01 // Region</s84-label>
+          <s84-select value="tyo">
+            <s84-option value="tyo">Tokyo · NODE-TYO-01</s84-option>
+          </s84-select>
+        </s84-form-field>
+      </gallery-item>
+      <gallery-item name="Autocomplete" page="autocomplete" text="Suggestions for a text input.">
+        <s84-form-field>
+          <s84-label>NODE-02 // Failover</s84-label>
+          <s84-icon s84Prefix>search</s84-icon>
+          <input s84Input placeholder="Type a city" />
+        </s84-form-field>
+      </gallery-item>
+      <gallery-item name="Checkbox" path="story/components-selection-controls--checkboxes" text="Checked, unchecked and indeterminate.">
+        <div class="gallery__stack">
+          <s84-checkbox [checked]="true">Remember this console</s84-checkbox>
+          <s84-checkbox [indeterminate]="true" color="secondary">Some scopes granted</s84-checkbox>
+        </div>
+      </gallery-item>
+      <gallery-item name="Radio" path="story/components-selection-controls--radios" text="One choice out of a few.">
+        <s84-radio-group aria-label="Second factor" value="totp">
+          <s84-radio-button value="totp">Authenticator app</s84-radio-button>
+          <s84-radio-button value="passkey">Passkey</s84-radio-button>
+        </s84-radio-group>
+      </gallery-item>
+      <gallery-item name="Slide toggle" path="story/components-selection-controls--slide-toggles" text="On and off, like a hardware switch.">
+        <div class="gallery__stack">
+          <s84-slide-toggle [checked]="true">Dolby NR</s84-slide-toggle>
+          <s84-slide-toggle>Auto reverse</s84-slide-toggle>
+        </div>
+      </gallery-item>
+      <gallery-item name="Button toggle" path="story/components-selection-controls--button-toggles" text="Segmented keycaps, single or multiple.">
+        <s84-button-toggle-group aria-label="Scheme" value="light">
+          <s84-button-toggle value="light">Light</s84-button-toggle>
+          <s84-button-toggle value="dark">Dark</s84-button-toggle>
+          <s84-button-toggle value="system">System</s84-button-toggle>
+        </s84-button-toggle-group>
+      </gallery-item>
+      <gallery-item name="Slider" page="slider" text="A fader on a native range input.">
+        <s84-slider aria-label="Volume" [value]="64" showValue class="gallery__fill" />
+      </gallery-item>
+      <gallery-item name="Chips" page="chips" text="Tags, and a grid to type them in.">
+        <s84-chip-set aria-label="Factors">
+          <s84-chip color="secondary">Passkey</s84-chip>
+          <s84-chip color="primary">TOTP</s84-chip>
+          <s84-chip color="tertiary">Expiring</s84-chip>
+        </s84-chip-set>
+      </gallery-item>
+      <gallery-item name="Datepicker" page="datepicker" text="Calendar popup, or inline.">
+        <div class="gallery__calendar"><s84-calendar [selected]="date" [startAt]="date" /></div>
+      </gallery-item>
+      <gallery-item name="OTP input" page="otp-input" text="One-time codes on a tape counter.">
+        <s84-otp-input [formControl]="code" [length]="4" [groupSize]="2" aria-label="Code" />
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="s84-label-mono">SIDE B // Layout & navigation</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Card" page="card" text="Cartridge housing with header and actions.">
+        <s84-card class="gallery__fill">
+          <s84-card-header><s84-led color="primary" /> SEC-02 // Keys</s84-card-header>
+          <s84-card-content><h4 s84CardTitle>YubiKey 5C NFC</h4></s84-card-content>
+        </s84-card>
+      </gallery-item>
+      <gallery-item name="Toolbar" page="toolbar" text="Header and footer strips of the chassis.">
+        <s84-toolbar class="gallery__fill">
+          <span s84ToolbarBrand><s84-led /> DECK</span><span s84ToolbarSpacer></span>
+          <button s84-icon-button="text" aria-label="Sign out"><s84-icon>logout</s84-icon></button>
+        </s84-toolbar>
+      </gallery-item>
+      <gallery-item name="Tabs" page="tabs" text="In-page panels, or a nav bar for routes.">
+        <s84-tab-group stretch class="gallery__fill">
+          <s84-tab label="Side A" /><s84-tab label="Side B" />
+        </s84-tab-group>
+      </gallery-item>
+      <gallery-item name="Sidenav" page="sidenav" text="A drawer beside, pushing or over the content.">
+        <s84-sidenav-container class="gallery__sidenav">
+          <s84-sidenav [opened]="true" mode="side" aria-label="Console">
+            <s84-nav-list>
+              <a s84-list-item activated><span s84ListItemTitle>Security</span></a>
+              <a s84-list-item><span s84ListItemTitle>Profile</span></a>
+            </s84-nav-list>
+          </s84-sidenav>
+          <s84-sidenav-content />
+        </s84-sidenav-container>
+      </gallery-item>
+      <gallery-item name="Stepper" page="stepper" text="A wizard on a step tape.">
+        <s84-stepper label="Reg-deck" class="gallery__fill" [selectedIndex]="1">
+          <s84-step label="Account" /><s84-step label="Email" /><s84-step label="Passkey" />
+        </s84-stepper>
+      </gallery-item>
+      <gallery-item name="Expansion panel" page="expansion-panel" text="Collapsible panels, alone or as an accordion.">
+        <s84-accordion class="gallery__fill">
+          @for (title of ['Recovery codes', 'Authenticator app']; track title) {
+            <s84-expansion-panel>
+              <s84-expansion-panel-header><s84-panel-title>{{ title }}</s84-panel-title></s84-expansion-panel-header>
+            </s84-expansion-panel>
+          }
+        </s84-accordion>
+      </gallery-item>
+      <gallery-item name="List" page="list" text="Rows, links and selectable options.">
+        <s84-list class="gallery__fill">
+          <s84-list-item><s84-icon s84ListItemIcon>key</s84-icon><span s84ListItemTitle>YubiKey 5C</span></s84-list-item>
+          <s84-list-item><s84-icon s84ListItemIcon>fingerprint</s84-icon><span s84ListItemTitle>Touch ID</span></s84-list-item>
+        </s84-list>
+      </gallery-item>
+      <gallery-item name="Tree" page="tree" text="Hierarchies with keyboard navigation.">
+        <s84-tree [dataSource]="tree" [levelAccessor]="level" class="gallery__fill">
+          <s84-tree-node *s84TreeNodeDef="let node" s84TreeNodePadding><s84-icon>{{ node.icon }}</s84-icon> {{ node.name }}</s84-tree-node>
+        </s84-tree>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="s84-label-mono">SIDE B // Data & feedback</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Table" page="table" text="Sort, filter and page on a native table.">
+        <table s84-table [dataSource]="rows" class="gallery__fill">
+          <ng-container s84ColumnDef="id">
+            <th s84-header-cell *s84HeaderCellDef>Session</th>
+            <td s84-cell *s84CellDef="let row" class="s84-cell--mono">{{ row.id }}</td>
+          </ng-container>
+          <ng-container s84ColumnDef="device">
+            <th s84-header-cell *s84HeaderCellDef>Device</th>
+            <td s84-cell *s84CellDef="let row">{{ row.device }}</td>
+          </ng-container>
+          <tr s84-header-row *s84HeaderRowDef="['id', 'device']"></tr>
+          <tr s84-row *s84RowDef="let row; columns: ['id', 'device']"></tr>
+        </table>
+      </gallery-item>
+      <gallery-item name="Paginator" page="paginator" text="Page through a table or a list.">
+        <s84-paginator [length]="137" [pageSize]="25" hidePageSize />
+      </gallery-item>
+      <gallery-item name="Alert" page="alert" text="Inline banners that say what to do next.">
+        <s84-alert color="tertiary" heading="Rate limited">Try again in 04:59.</s84-alert>
+      </gallery-item>
+      <gallery-item name="Progress & meter" page="progress-meter" text="Bars, tape reel spinner and segmented meter.">
+        <div class="gallery__stack gallery__fill">
+          <s84-progress-bar aria-label="Upload" [value]="62" />
+          <s84-meter label="Tape" valueText="66%" [segments]="3" [value]="2" color="secondary" />
+        </div>
+        <s84-progress-spinner aria-label="Rewinding" mode="determinate" [value]="72" color="tertiary" [diameter]="48" />
+      </gallery-item>
+      <gallery-item name="Dialog & bottom sheet" page="dialog" text="Modals, drawers, sheets and confirmations.">
+        <s84-card class="gallery__fill">
+          <s84-card-header color="error">WARN // Revoke</s84-card-header>
+          <s84-card-actions>
+            <button s84-button size="sm">Keep</button>
+            <button s84-button="filled" size="sm" color="error">Revoke</button>
+          </s84-card-actions>
+        </s84-card>
+      </gallery-item>
+      <gallery-item name="Snack bar" page="snack-bar" text="Short messages with an optional action.">
+        <div class="gallery__snack">
+          <s84-led color="primary" /> <span>Seed copied</span>
+          <button s84-button="text" size="sm" color="secondary">Undo</button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Tooltip" page="tooltip" text="Labels on hover and keyboard focus.">
+        <div class="gallery__tooltip">
+          <gallery-tooltip />
+          <button s84-icon-button aria-label="Copy"><s84-icon>content_copy</s84-icon></button>
+        </div>
+      </gallery-item>
+    </div>
+  </section>
+</main>
