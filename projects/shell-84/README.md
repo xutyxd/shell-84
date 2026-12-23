@@ -187,3 +187,7 @@ Live examples and the API of every component are in the [showcase](https://xutyx
 ## License
 
 MIT
+
+The bundled fonts keep their own licenses: Alata, PT Sans and Source Code Pro (SIL Open Font License 1.1) and
+Material Symbols (Apache 2.0). Their texts are in [`fonts/LICENSES.txt`](https://github.com/xutyxd/shell-84/blob/main/projects/shell-84/fonts/LICENSES.txt) and
+have to go along with the fonts when you ship them in your app.

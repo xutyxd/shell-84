@@ -144,3 +144,7 @@ refs/                the Bia design references (HTML screens and the design syst
 ## License
 
 [MIT](LICENSE)
+
+The bundled fonts keep their own licenses: Alata, PT Sans and Source Code Pro (SIL Open Font License 1.1) and
+Material Symbols (Apache 2.0). Their texts are in [`fonts/LICENSES.txt`](projects/shell-84/fonts/LICENSES.txt) and
+have to go along with the fonts when you ship them in your app.
