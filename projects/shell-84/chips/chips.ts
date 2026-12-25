@@ -49,16 +49,18 @@ import { S84Icon } from '@xutyxd/shell-84/icon';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    role: 'listitem',
+    '[attr.role]': 'role',
     '[class]': '"s84-chip " + colorClass()',
     '[class.s84-chip--colored]': '!!color()',
     '[class.s84-chip--disabled]': 'disabled()',
     '[attr.tabindex]': 'removable() && !disabled() ? -1 : null',
-    '[attr.aria-disabled]': 'disabled()',
+    '[attr.aria-disabled]': 'disabled() || null',
     '(keydown)': 'onKeydown($event)',
   },
 })
 export class S84Chip<T = unknown> {
+  // Only a set is a list: a grid also holds an input, which a list may not.
+  protected readonly role = inject(S84ChipSet, { optional: true }) ? 'listitem' : null;
   protected readonly intl = inject(S84Intl);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -146,7 +148,7 @@ export interface S84ChipInputEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: S84FormFieldControl, useExisting: S84ChipGrid }],
   host: {
-    role: 'list',
+    role: 'group',
     class: 's84-chip-set s84-chip-grid',
     '[attr.aria-labelledby]': 'labelledBy',
     '(focusin)': 'focused.set(true)',

@@ -183,7 +183,6 @@ export class S84Datepicker<D = Date> {
   host: {
     'aria-haspopup': 'dialog',
     autocomplete: 'off',
-    '[attr.aria-expanded]': 'picker().isOpen()',
     '[disabled]': 'disabled()',
     '(input)': 'onInput($any($event.target).value)',
     '(blur)': 'onBlur()',

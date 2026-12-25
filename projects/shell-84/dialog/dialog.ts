@@ -182,15 +182,16 @@ export class S84DialogTitle implements OnInit, OnDestroy {
   private readonly ref = inject(DialogRef, { optional: true });
 
   ngOnInit(): void {
-    const container = this.ref?.containerInstance as CdkDialogContainer | undefined;
-    // Defer, so the change does not land in the middle of a check.
-    if (container?._ariaLabelledByQueue) queueMicrotask(() => container._ariaLabelledByQueue.push(this.id()));
+    // Deferred, so the change does not land in the middle of a check. The container marks itself dirty.
+    queueMicrotask(() => this.container?._addAriaLabelledBy(this.id()));
   }
 
   ngOnDestroy(): void {
-    const queue = (this.ref?.containerInstance as CdkDialogContainer | undefined)?._ariaLabelledByQueue;
-    const index = queue?.indexOf(this.id()) ?? -1;
-    if (index > -1) queue!.splice(index, 1);
+    this.container?._removeAriaLabelledBy(this.id());
+  }
+
+  private get container(): CdkDialogContainer | undefined {
+    return this.ref?.containerInstance as CdkDialogContainer | undefined;
   }
 }
 

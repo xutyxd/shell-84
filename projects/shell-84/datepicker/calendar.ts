@@ -56,7 +56,7 @@ interface Cell<D> {
   imports: [S84Icon],
   template: `
     <div class="s84-calendar__header">
-      <button type="button" class="s84-calendar__period" [attr.aria-label]="periodButtonLabel()"
+      <button type="button" class="s84-calendar__period" [attr.aria-label]="periodLabel() + ', ' + periodButtonLabel()"
         (click)="toggleView()">
         {{ periodLabel() }}
         <s84-icon [size]="16">{{ view() === 'month' ? 'expand_more' : 'expand_less' }}</s84-icon>
@@ -79,7 +79,9 @@ interface Cell<D> {
         <thead>
           <tr>
             @for (day of weekdays(); track $index) {
-              <th scope="col" [attr.abbr]="day.long"><span aria-hidden="true">{{ day.narrow }}</span></th>
+              <th scope="col" [attr.abbr]="day.long">
+                <span class="cdk-visually-hidden">{{ day.long }}</span><span aria-hidden="true">{{ day.narrow }}</span>
+              </th>
             }
           </tr>
         </thead>

@@ -110,7 +110,7 @@ class DialogDemo {
   }
 
   sheet(): void {
-    this.bottomSheet.open(ShareSheet);
+    this.bottomSheet.open(ShareSheet, { ariaLabel: 'Share' });
   }
 }
 

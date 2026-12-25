@@ -27,4 +27,13 @@ describe('S84Dialog', () => {
     (cancel as HTMLButtonElement).click();
     expect(result).toBe(false);
   });
+
+  it('takes its accessible name from the title', async () => {
+    TestBed.inject(S84Dialog).confirm({ title: 'Revoke session?' }).subscribe();
+    await TestBed.inject(ApplicationRefLike).whenStable();
+    const container = document.querySelector('[role=alertdialog]')!;
+    const title = document.querySelector('.s84-dialog__title')!;
+    expect(title.id).not.toBe('');
+    expect(container.getAttribute('aria-labelledby')).toBe(title.id);
+  });
 });
