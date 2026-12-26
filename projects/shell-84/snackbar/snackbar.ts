@@ -128,6 +128,8 @@ export class S84SimpleSnackBar {
   styleUrl: 'snackbar.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 's84-snack-bar-styles': '' },
 })
 export class _S84SnackBarStyles {}
 

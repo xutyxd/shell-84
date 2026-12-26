@@ -134,5 +134,7 @@ export function s84ButtonClasses(options: {
   styleUrl: 'button.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 's84-button-styles': '' },
 })
 export class _S84ButtonStyles {}

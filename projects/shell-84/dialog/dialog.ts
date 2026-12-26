@@ -58,6 +58,8 @@ const WIDTHS: Record<S84DialogVariant, string> = {
   styleUrl: 'dialog.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 's84-dialog-styles': '' },
 })
 export class _S84DialogStyles {}
 

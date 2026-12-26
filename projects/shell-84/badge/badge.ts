@@ -68,6 +68,8 @@ export class S84Badge {
   styleUrl: 'badge.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 's84-badge-styles': '' },
 })
 export class S84BadgeStyles {}
 
