@@ -156,7 +156,7 @@ export class S84Autocomplete<T = unknown> implements S84OptionParent {
     '(input)': 'onInput($event)',
     '(keydown)': 'onKeydown($event)',
     '(click)': 'open()',
-    '(mousedown)': 'skipFocusOpen = false',
+    '(mousedown)': 'onMousedown()',
   },
 })
 export class S84AutocompleteTrigger<T = unknown> implements ControlValueAccessor {
@@ -181,7 +181,7 @@ export class S84AutocompleteTrigger<T = unknown> implements ControlValueAccessor
   private onChange: (value: T | string | null) => void = () => {};
   protected onTouched: () => void = () => {};
   private disabled = false;
-  /** Focus returning to the input after a selection must not reopen the panel. */
+  /** The next focus must not open the panel: it returns after a selection, or a click is about to open it. */
   protected skipFocusOpen = false;
 
   constructor() {
@@ -231,6 +231,16 @@ export class S84AutocompleteTrigger<T = unknown> implements ControlValueAccessor
   setDisabledState(disabled: boolean): void {
     this.disabled = disabled;
     this.element.nativeElement.disabled = disabled;
+  }
+
+  /**
+   * With the mouse, the click opens the panel: opened by the focus, it could take the end of the same click.
+   *
+   * This can not be an expression of the template: Angular prevents the event when it is `false`, and the input would
+   * get no focus.
+   */
+  protected onMousedown(): void {
+    this.skipFocusOpen = document.activeElement !== this.element.nativeElement;
   }
 
   protected onFocus(): void {
